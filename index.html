@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! ❤️</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;600&family=Pacifico&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Audio Player (Hidden Default) -->
+    <audio id="bg-music" loop>
+        <source src="assets/audio/music.mp3" type="audio/mp3">
+        Browser kamu ga support audio, sayang :(
+    </audio>
+
+    <!-- Music Control Button -->
+    <button id="music-control" class="music-btn hidden">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- SECTION 1: OPENING -->
+    <section id="opening" class="full-screen center-content active">
+        <div class="background-floating-icons"></div>
+        <div class="content-box glass text-center">
+            <h1 class="animate-pulse">Untuk Kamu, Cintaku ❤️</h1>
+            <p>Ada sesuatu spesial buat kamu...</p>
+            <button id="btn-open" class="btn-primary">Klik untuk kejutan 🎁</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: GREETING -->
+    <section id="greeting" class="full-screen center-content hidden">
+        <div class="content-box glass text-center">
+            <h1 class="typing-text">Selamat Ulang Tahun Sayang! 🎂💖</h1>
+            <div class="profile-container">
+                <img src="assets/img/profile_placeholder.jpg" alt="Foto Kamu" class="profile-pic">
+            </div>
+            <h2 id="name-placeholder">Kailla Salsabila</h2>
+            <p class="birthday-date">Lahir pada 31 Maret 2005</p>
+            <div id="confetti-container"></div>
+            <button class="btn-next" onclick="nextSection('gallery')">Lihat Kenangan Kita <i
+                    class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <!-- SECTION 3: GALLERY -->
+    <section id="gallery" class="full-screen center-content hidden">
+        <h2 class="section-title">Kenangan Kita 📸</h2>
+        <div class="gallery-container">
+            <!-- Placeholder Images -->
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/300x400/ffb6c1/ffffff?text=Foto+1" alt="Kenangan 1">
+                <p class="caption">Kenangan pertama kita 💕</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/300x400/dda0dd/ffffff?text=Foto+2" alt="Kenangan 2">
+                <p class="caption">Jalan-jalan waktu itu 🌸</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/300x400/87cefa/ffffff?text=Foto+3" alt="Kenangan 3">
+                <p class="caption">Senyum manis kamu 😍</p>
+            </div>
+        </div>
+        <button class="btn-next" onclick="nextSection('letter')">Baca Suratku <i class="fas fa-envelope"></i></button>
+    </section>
+
+    <!-- SECTION 4: LETTER -->
+    <section id="letter" class="full-screen center-content hidden">
+        <div class="letter-paper">
+            <div class="letter-content" id="typewriter-text">
+                <!-- Text will be typed by JS -->
+            </div>
+        </div>
+        <button class="btn-next" onclick="nextSection('countdown')">Lanjut <i class="fas fa-heart"></i></button>
+    </section>
+
+    <!-- SECTION 5: COUNTDOWN -->
+    <section id="countdown" class="full-screen center-content hidden">
+        <h2 class="section-title">Waktu Bersamamu ⏳</h2>
+        <div class="countdown-box">
+            <div class="time-unit">
+                <span id="days">00</span>
+                <p>Hari</p>
+            </div>
+            <div class="time-unit">
+                <span id="hours">00</span>
+                <p>Jam</p>
+            </div>
+            <div class="time-unit">
+                <span id="minutes">00</span>
+                <p>Menit</p>
+            </div>
+            <div class="time-unit">
+                <span id="seconds">00</span>
+                <p>Detik</p>
+            </div>
+        </div>
+        <p class="countdown-msg">Sejak hari ulang tahunmu!</p>
+        <button class="btn-next" onclick="nextSection('game')">Main Game Yuk! 🎮</button>
+    </section>
+
+    <!-- SECTION 6: MINI GAME -->
+    <section id="game" class="full-screen center-content hidden">
+        <h2 class="section-title">Tangkap Hatinya! ❤️</h2>
+        <p>Klik hati yang beterbangan sebanyak-banyaknya!</p>
+        <div class="score-board">Skor: <span id="score">0</span></div>
+        <div id="game-area"></div>
+        <button class="btn-next" onclick="nextSection('closing')">Selesai Main <i class="fas fa-check"></i></button>
+    </section>
+
+    <!-- SECTION 7: CLOSING -->
+    <section id="closing" class="full-screen center-content hidden">
+        <div class="content-box glass text-center">
+            <h1>Aku Sayang Kamu 💖</h1>
+            <p>Hari ini, besok, dan selamanya.</p>
+            <p>Happy Birthday, Love!</p>
+            <button class="btn-primary" onclick="location.reload()">Putar Ulang Kenangan 🔁</button>
+        </div>
+    </section>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

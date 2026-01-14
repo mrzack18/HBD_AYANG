@@ -1,0 +1,298 @@
+/* CSS Variables & Reset */
+:root {
+    --primary-color: #ffb6c1; /* Soft Pink */
+    --secondary-color: #dda0dd; /* Plum */
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --bg-gradient-romantic: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text-color: #5a5a5a;
+    --heading-font: 'Pacifico', cursive;
+    --body-font: 'Outfit', sans-serif;
+    --script-font: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+    background: var(--bg-gradient-romantic);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-color);
+    overflow: hidden; /* Prevent scrolling, we handle navigation via JS */
+    height: 100vh;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.full-screen {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.center-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Glassmorphism Card */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    max-width: 90%;
+    width: 400px;
+}
+
+/* Typography */
+h1 {
+    font-family: var(--heading-font);
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-family: var(--body-font);
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #fff;
+    font-weight: 500;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+    background: #fff;
+    color: var(--secondary-color);
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    color: var(--primary-color);
+}
+
+.btn-next {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-color);
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-top: 1.5rem;
+    font-weight: 600;
+}
+
+.btn-next:hover {
+    background: #fff;
+}
+
+/* Music Control */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/* Animations */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Greeting Section */
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Gallery Section */
+.gallery-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 20px;
+    width: 100%;
+    max-width: 800px;
+    scroll-snap-type: x mandatory;
+}
+
+.gallery-item {
+    min-width: 250px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: rotate(-2deg);
+    transition: transform 0.3s;
+    scroll-snap-align: center;
+}
+
+.gallery-item:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.gallery-item:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.caption {
+    color: var(--text-color);
+    font-family: var(--script-font);
+    font-size: 1.5rem;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Letter Section */
+.letter-paper {
+    background: #fffaf0; /* Old paper color */
+    padding: 40px;
+    width: 80%;
+    max-width: 600px;
+    max-height: 70vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    font-family: var(--script-font);
+    font-size: 1.8rem;
+    color: #4a4a4a;
+    line-height: 1.8;
+    background-image: linear-gradient(#eee .1rem, transparent .1rem);
+    background-size: 100% 2.5rem;
+}
+
+/* Countdown Section */
+.countdown-box {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.time-unit {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 80px;
+}
+
+.time-unit span {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.time-unit p {
+    margin: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* Game Section */
+#game-area {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    margin: 20px 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.heart-target {
+    position: absolute;
+    font-size: 2rem;
+    color: red;
+    cursor: pointer;
+    animation: floatUp 3s linear;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-100px); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    .glass { width: 90%; padding: 1.5rem; }
+    .gallery-item { min-width: 80vw; }
+}
